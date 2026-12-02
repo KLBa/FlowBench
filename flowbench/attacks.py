@@ -72,7 +72,6 @@ from ptlflow.utils import flow_utils
 from ptlflow.utils.io_adapter import IOAdapter
 from ptlflow.utils.utils import (
     config_logging,
-    get_list_of_available_models_list,
     tensor_dict_to_numpy,
 )
 
@@ -1286,7 +1285,7 @@ def _write_to_npy_file(
             if k == "images":
                 out_dir_imgs = out_dir / k / extra_dirs
                 out_dir_imgs.mkdir(parents=True, exist_ok=True)
-                if v.max() <= 1:
+                if v.max() <= 2.0: # give it some leeway in case perturbation overshoots
                     v = v * 255
 
                 image = v[0, 0].detach().cpu()
